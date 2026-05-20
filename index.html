@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siomay Sultan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4ec;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: #1a1e29; 
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #b0b5c1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            margin-top: 50px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=1200') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+        }
+
+        .hero .btn-beli {
+            background-color: #b35924; 
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .hero .btn-beli:hover {
+            background-color: #96471b;
+        }
+
+        .tentang {
+            background-color: #e6e8de; 
+            padding: 60px 15%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .tentang-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .tentang-content h2 {
+            font-size: 1.8rem;
+            color: #1a1e29;
+            margin-bottom: 20px;
+        }
+
+        .tentang-content p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a1e29;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .keunggulan-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .keunggulan-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 320px;
+            padding: 10px;
+        }
+
+        .keunggulan-card h3 {
+            font-size: 1.1rem;
+            color: #1a1e29;
+            margin-bottom: 10px;
+        }
+
+        .keunggulan-card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .produk-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .produk-card {
+            background-color: #e6e8de;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        .produk-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .produk-card h3 {
+            font-size: 1.1rem;
+            margin: 15px 0 5px;
+            color: #1a1e29;
+        }
+
+        .produk-card .desc {
+            font-size: 0.85rem;
+            color: #666;
+            padding: 0 15px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .produk-card .harga {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #1a1e29;
+            margin: 15px 0;
+        }
+
+        .btn-card {
+            background-color: #b35924;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-img {
+            width: 320px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .testi-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .testi-container { grid-template-columns: 1fr; }
+            .tentang { flex-direction: column; text-align: center; }
+        }
+
+        .testi-card {
+            background-color: #f4f4ec;
+            border: 1px solid #dcdfd3;
+            border-radius: 8px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testi-text {
+            font-size: 0.9rem;
+            color: #555;
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .testi-user {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .faq-item {
+            background-color: #e6e8de;
+            border: 1px solid #dcdfd3;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .faq-header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #3f51b5; 
+            font-weight: 500;
+        }
+
+        .faq-item.active .faq-header {
+            background-color: #cbd2c1;
+            color: #1a1e29;
+        }
+
+        .faq-content {
+            padding: 15px 20px;
+            background-color: #f4f4ec;
+            font-size: 0.9rem;
+            color: #555;
+            display: none;
+        }
+
+        .faq-item.active .faq-content {
+            display: block;
+        }
+
+        .faq-icon::after {
+            content: '➔';
+            display: inline-block;
+            transform: rotate(90deg);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .faq-item.active .faq-icon::after {
+            transform: rotate(-90deg);
+        }
+
+        .kontak {
+            padding: 50px 20px;
+        }
+        .kontak h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+        .kontak p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: #202b41; 
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        footer p {
+            color: #b0b5c1;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Siomay Sultan</div>
+        <nav>
+            <ul>
+                <li><a href="#tentang">Tentang Kami</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Siomay Sultan</h1>
+        <p>Rasa Sultan, Harga Merakyat.</p>
+        <button class="btn-beli">Beli</button>
+    </section>
+
+    <section id="tentang" class="tentang">
+        <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400" alt="Siomay Tentang" class="tentang-img">
+        <div class="tentang-content">
+            <h2>Tentang Kami</h2>
+            <p>Siomay Sultan menghadirkan cita rasa siomay yang lezat, berkualitas, dan harga terjangkau.</p>
+            <p>Kami menggunakan bahan pilihan dengan racikan bumbu kacang yang gurih, kental, dan kaya rasa. Setiap porsi disiapkan dengan penuh perhatian agar menghasilkan siomay yang kenyal, segar, dan memuaskan disetiap gigitan.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">Keunggulan Kami</div>
+        <div class="keunggulan-container">
+            <div class="keunggulan-card">
+                <h3>✓ Bahan berkualitas</h3>
+                <p>Kami menggunakan ikan segar dan bahan pilihan sehingga menghasilkan tekstur siomay yang kenyal.</p>
+            </div>
+            <div class="keunggulan-card">
+                <h3>✓ Saus kacang khas</h3>
+                <p>Racikan saus kacang dibuat dengan resep spesial yang kental, legit, pas dilidah.</p>
+            </div>
+            <div class="keunggulan-card">
+                <h3>✓ Harga Bersahabat</h3>
+                <p>Rasa sultan tanpa bikin kantong jebol. Cocok untuk pelajar, mahasiswa, hingga keluarga.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk" class="section">
+        <div class="section-title">Produk Kami</div>
+        <div class="produk-container">
+            <div class="produk-card">
+                <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=400" alt="Siomay Original" class="produk-img">
+                <h3>Siomay Sultan Original</h3>
+                <div class="desc">Siomay kenyal dengan rasa gurih alami dari ikan segar.</div>
+                <div class="harga">Rp 15.000</div>
+                <button class="btn-card">Beli Sekarang</button>
+            </div>
+            <div class="produk-card">
+                <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400" alt="Siomay Tahu" class="produk-img">
+                <h3>Siomay Tahu</h3>
+                <div class="desc">Tahu lembut diisi dengan adonan ikan gurih, cocok buat yang suka tekstur lembut dan juicy.</div>
+                <div class="harga">Rp 18.000</div>
+                <button class="btn-card">Beli Sekarang</button>
+            </div>
+            <div class="produk-card">
+                <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=400" alt="Siomay Kentang" class="produk-img">
+                <h3>Siomay Kentang</h3>
+                <div class="desc">Kentang kukus yang empuk berpadu saus kacang kental, bikin kenyang maksimal.</div>
+                <div class="harga">Rp 18.000</div>
+                <button class="btn-card">Beli Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <div class="section-title">Gallery</div>
+        <div class="gallery-container">
+            <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=400" alt="Gallery 1" class="gallery-img">
+            <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?q=80&w=400" alt="Gallery 2" class="gallery-img">
+            <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=400" alt="Gallery 3" class="gallery-img">
+        </div>
+    </section>
+
+    <section id="testimoni" class="section">
+        <div class="section-title">Testimoni Pelanggan</div>
+        <div class="testi-container">
+            <div class="testi-card">
+                <div class="testi-text">"Rasa bersih dan fresh. Saya suka kerna rasa gurih dan tidak terlalu amis.."</div>
+                <div class="testi-user">- Buk Kirana, Aska Agung</div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-text">"Sangat rekomendasi unutuk pecinta siomay."</div>
+                <div class="testi-user">- Kartika, Mandala Sebrang</div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-text">"Porsinya banyak dan bikin kenyang, cocok banget buat ganjal perut sebelum pulang"</div>
+                <div class="testi-user">- Putri (Pelajar), BTN Midangan</div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-text">"Harga sesuai dengan isi kantong, sangat recommended!"</div>
+                <div class="testi-user">- Sarah, Btn air paku</div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-text">"Pelayanan sangan ramah dan sangat baik."</div>
+                <div class="testi-user">- Keysa, Mandala</div>
+            </div>
+            <div class="testi-card">
+                <div class="testi-text">"Harga lebih murah dibanding Tempat lain."</div>
+                <div class="testi-user">- Nazwa, Lingga</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section">
+        <div class="section-title">FAQ</div>
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    Apakah siomay dibuat setiap hari?
+                    <span class="faq-icon"></span>
+                </div>
+                <div class="faq-content">
+                    Iya, siomay kami dibuat setiap hari agar tetap segar dan menjaga kualitas rasa
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    Apakah bisa pilih level pedas?
+                    <span class="faq-icon"></span>
+                </div>
+                <div class="faq-content">
+                    Bisa, kami menyediakan tingkat kepedasan bumbu sesuai selera Anda.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    Apakah menerima pesanan banyak?
+                    <span class="faq-icon"></span>
+                </div>
+                <div class="faq-content">
+                    Ya, kami menerima pesanan untuk berbagai acara pesta, rapat, atau katering.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="section kontak">
+        <div class="section-title">Kontak Kami</div>
+        <p>Email: siomaysultan@email.com</p>
+        <p>WhatsApp: 0822-3344-555</p>
+    </section>
+
+    <footer>
+        <h3>Siomay Sultan</h3>
+        <p>© 2026 Siomay Sultan</p>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
+
